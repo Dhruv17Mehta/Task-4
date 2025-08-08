@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Beautiful To-Do App</title>
+
+  <!-- Optional: Google font (internet required) -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="brand">
+        <!-- small inline SVG logo -->
+        <svg class="logo" width="36" height="36" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="20" height="20" rx="5" fill="url(#g)"></rect>
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#6a11cb"/>
+              <stop offset="1" stop-color="#2575fc"/>
+            </linearGradient>
+          </defs>
+          <path d="M7 12h10" stroke="white" stroke-width="1.6" stroke-linecap="round"></path>
+        </svg>
+        <div>
+          <h1 class="title">Spark Tasks</h1>
+          <p class="subtitle">Focused. Simple. Delightful.</p>
+        </div>
+      </div>
+
+      <nav class="top-actions">
+  <button id="themeToggle" class="icon-btn theme-toggle" title="Toggle theme">🌙</button>
+  <button id="clearCompleted" class="clear-btn" title="Clear completed tasks">🧹 Clear Completed</button>
+</nav>
+
+    </header>
+
+    <section class="card">
+      <form id="taskForm" class="task-form" autocomplete="off" novalidate>
+        <input id="taskInput" class="task-input" type="text" name="task" placeholder="Add a new task..." aria-label="Add a new task" />
+        <button id="addBtn" class="primary-btn" type="submit" aria-label="Add task">Add</button>
+      </form>
+
+      <div class="controls">
+        <div class="filters" role="tablist" aria-label="Filters">
+          <button class="filter-btn active" data-filter="all" role="tab">All</button>
+          <button class="filter-btn" data-filter="active" role="tab">Active</button>
+          <button class="filter-btn" data-filter="completed" role="tab">Completed</button>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <span id="remaining">0</span> left
+        </div>
+      </div>
+
+      <ul id="taskList" class="task-list" aria-live="polite"></ul>
+
+      <div class="hint">Tip: tap a task to toggle complete • double-click to edit</div>
+    </section>
+
+    <footer class="app-footer">
+      <p>Made with <span aria-hidden="true">💜</span> — Mobile-first & responsive</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

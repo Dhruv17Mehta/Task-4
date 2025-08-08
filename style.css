@@ -1,0 +1,140 @@
+/* Mobile-first responsive styles */
+:root{
+  --bg1: #f6f9ff;
+  --card: #ffffff;
+  --accent1: #6a11cb; /* purple */
+  --accent2: #2575fc; /* blue */
+  --muted: #64748b;
+  --success: #06d6a0;
+  --danger: #ff6b6b;
+  --radius: 14px;
+  --glass: rgba(255,255,255,0.6);
+  --shadow-lg: 0 12px 30px rgba(16,24,40,0.12);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+* { box-sizing: border-box; }
+html,body { height:100%; margin:0; background: linear-gradient(180deg,var(--bg1), #e8f0ff); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+.app { min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:28px 18px; gap:18px; }
+
+/* Header */
+.app-header { width:100%; max-width:720px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.brand { display:flex; align-items:center; gap:12px; }
+.logo { border-radius:8px; box-shadow: 0 6px 18px rgba(37,117,252,0.18); }
+.title { font-size:1.05rem; margin:0; font-weight:700; color:#0f172a; }
+.subtitle { font-size:.78rem; margin:0; color:var(--muted); }
+
+/* Card */
+.card { width:100%; max-width:720px; background:linear-gradient(180deg, rgba(255,255,255,0.9), var(--card)); border-radius:var(--radius); box-shadow:var(--shadow-lg); padding:16px; display:flex; flex-direction:column; gap:10px; border: 1px solid rgba(15,23,42,0.04); }
+
+/* Form */
+.task-form { display:flex; gap:10px; }
+.task-input { flex:1; padding:12px 14px; border-radius:10px; border:1px solid rgba(15,23,42,0.06); font-size:1rem; background:transparent; transition:box-shadow .18s, transform .12s; }
+.task-input:focus { outline:none; box-shadow:0 6px 18px rgba(37,117,252,0.12); transform:translateY(-1px); border-color: var(--accent2); }
+.primary-btn { background: linear-gradient(90deg,var(--accent1),var(--accent2)); border:none; color:white; padding:10px 14px; border-radius:10px; font-weight:600; cursor:pointer; transition:transform .12s, box-shadow .12s; }
+.primary-btn:active{ transform:translateY(1px) scale(.997); }
+.primary-btn:hover{ box-shadow:0 10px 22px rgba(37,117,252,0.16); }
+
+/* Controls */
+.controls { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-top:6px; }
+.filters { display:flex; gap:8px; }
+.filter-btn { background:transparent; border:1px solid transparent; padding:8px 12px; border-radius:8px; cursor:pointer; color:var(--muted); font-weight:600; font-size:.9rem; transition:all .18s; }
+.filter-btn.active { color:white; background: linear-gradient(90deg,var(--accent1),var(--accent2)); box-shadow:0 8px 20px rgba(37,117,252,0.12); transform:translateY(-1px); }
+
+/* Task list */
+.task-list { list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:10px; }
+.task-item {
+  display:flex; align-items:center; gap:12px;
+  padding:12px; border-radius:10px;
+  background: linear-gradient(180deg, rgba(245,247,255,0.9), rgba(250,252,255,0.85));
+  border:1px solid rgba(15,23,42,0.04);
+  transform-origin:left center;
+  transition:transform .16s ease, box-shadow .16s ease, opacity .18s;
+}
+.task-item:hover { transform: translateX(6px); box-shadow: 0 12px 26px rgba(16,24,40,0.06); }
+.checkbox { width:20px; height:20px; min-width:20px; border-radius:6px; border:2px solid rgba(15,23,42,0.08); display:flex; align-items:center; justify-content:center; cursor:pointer; transition:all .12s; }
+.checkbox.checked { background: linear-gradient(90deg,var(--accent1),var(--accent2)); border-color:transparent; color:white; }
+.task-text { flex:1; font-size:0.98rem; color:#0f172a; word-break:break-word; }
+.task-text.completed { text-decoration:line-through; color:#8b96a8; opacity:.9; }
+
+.actions { display:flex; gap:8px; align-items:center; }
+.icon-btn { background:transparent; border:none; padding:6px; border-radius:8px; cursor:pointer; color:var(--muted); transition:background .12s, transform .12s; }
+.icon-btn:active{ transform:scale(.98); }
+.icon-btn.delete { color:var(--danger); }
+
+/* small edit input */
+.edit-input { flex:1; padding:8px 10px; border-radius:8px; border:1px solid rgba(15,23,42,0.06); }
+
+.hint { font-size:.85rem; color:var(--muted); text-align:center; padding:6px 0 2px; }
+
+/* Footer */
+.app-footer { width:100%; max-width:720px; text-align:center; color:var(--muted); font-size:.9rem; }
+
+/* Animations for add/remove */
+.fade-in { animation: appear .28s ease both; }
+@keyframes appear { from { opacity:0; transform: translateY(-6px) scale(.995);} to { opacity:1; transform:none; } }
+
+.fade-out { animation: vanish .25s forwards; }
+@keyframes vanish { to { opacity:0; transform:translateX(16px) scale(.98); height:0; margin:0; padding:0; } }
+
+/* Larger screen tweaks */
+@media(min-width:768px){
+  .app { padding:36px; }
+  .card { padding:20px 22px; }
+  .task-input { font-size:1.05rem; }
+  .title { font-size:1.15rem; }
+}
+
+/* Very small devices */
+@media(max-width:360px){
+  .task-input { padding:12px; font-size:.96rem; }
+  .primary-btn { padding:10px; font-size:.95rem; }
+  .filters { gap:6px; }
+}
+
+/* Clear Completed button improved */
+.clear-btn {
+  background: linear-gradient(90deg, var(--danger), #ff9f9f);
+  border: none;
+  color: white;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+.clear-btn:hover {
+  box-shadow: 0 6px 16px rgba(255, 107, 107, 0.3);
+}
+.clear-btn:active {
+  transform: translateY(1px) scale(0.98);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  font-size: 1.2rem;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.theme-toggle:hover {
+  transform: rotate(20deg) scale(1.1);
+}
+
+/* Dark Theme */
+body.dark {
+  --bg1: #0f172a;
+  --card: #1e293b;
+  --accent1: #9333ea;
+  --accent2: #3b82f6;
+  --muted: #94a3b8;
+  --success: #22c55e;
+  --danger: #ef4444;
+  background: linear-gradient(180deg, var(--bg1), #1e293b);
+}
+body.dark .title,
+body.dark .task-text { color: #f1f5f9; }
+body.dark .subtitle,
+body.dark .hint,
+body.dark .stats { color: var(--muted); }
